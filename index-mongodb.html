@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MechParts - Mechanical Parts Ordering</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="login-container">
+            <div class="login-box">
+                <h1>MechParts</h1>
+                <p class="subtitle">Mechanical Parts Ordering System</p>
+                
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" placeholder="Enter your username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+                
+                <div id="loginError" class="error-message"></div>
+                <p class="login-info">First time? Contact your owner to create an account</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Owner Dashboard -->
+    <div id="ownerPage" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <h2>MechParts - Owner Dashboard</h2>
+                <div class="nav-right">
+                    <span id="ownerName" class="user-name"></span>
+                    <button class="btn btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchOwnerTab('products')">Products</button>
+                <button class="tab-btn" onclick="switchOwnerTab('orders')">Orders</button>
+                <button class="tab-btn" onclick="switchOwnerTab('customers')">Manage Customers</button>
+            </div>
+
+            <!-- Products Tab -->
+            <div id="productsTab" class="tab-content active">
+                <div class="section-header">
+                    <h3>Manage Products</h3>
+                    <button class="btn btn-primary" onclick="openAddProductModal()">+ Add New Product</button>
+                </div>
+
+                <div id="productsList" class="products-grid">
+                    <!-- Products will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Orders Tab -->
+            <div id="ordersTab" class="tab-content">
+                <div class="section-header">
+                    <h3>Customer Orders</h3>
+                </div>
+
+                <div id="ordersList" class="orders-list">
+                    <!-- Orders will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Customers Tab -->
+            <div id="customersTab" class="tab-content">
+                <div class="section-header">
+                    <h3>Manage Customers</h3>
+                    <button class="btn btn-primary" onclick="openAddCustomerModal()">+ Add New Customer</button>
+                </div>
+
+                <div id="customersList" class="customers-list">
+                    <!-- Customers will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Customer Dashboard -->
+    <div id="customerPage" class="page">
+        <nav class="navbar">
+            <div class="nav-container">
+                <h2>MechParts - Customer Portal</h2>
+                <div class="nav-right">
+                    <span id="customerName" class="user-name"></span>
+                    <button class="btn btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="switchCustomerTab('browse')">Browse Parts</button>
+                <button class="tab-btn" onclick="switchCustomerTab('orders')">My Orders</button>
+            </div>
+
+            <!-- Browse Parts Tab -->
+            <div id="browseTab" class="tab-content active">
+                <div class="section-header">
+                    <h3>Available Mechanical Parts</h3>
+                </div>
+
+                <div id="partsGrid" class="products-grid">
+                    <!-- Parts will be loaded here -->
+                </div>
+            </div>
+
+            <!-- My Orders Tab -->
+            <div id="myOrdersTab" class="tab-content">
+                <div class="section-header">
+                    <h3>My Orders</h3>
+                </div>
+
+                <div id="myOrdersList" class="orders-list">
+                    <!-- Customer orders will be loaded here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Product Modal -->
+    <div id="addProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddProductModal()">&times;</span>
+            <h2>Add New Product</h2>
+            
+            <form id="addProductForm">
+                <div class="form-group">
+                    <label for="productName">Product Name</label>
+                    <input type="text" id="productName" placeholder="e.g., Bearing 6205" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productPrice">Price (₹)</label>
+                    <input type="number" id="productPrice" placeholder="e.g., 500" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="productDescription">Description</label>
+                    <textarea id="productDescription" placeholder="Product details..." rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="productImage">Product Image</label>
+                    <input type="file" id="productImage" accept="image/*">
+                    <small>Supported formats: JPG, PNG, GIF</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="productStock">Stock Quantity</label>
+                    <input type="number" id="productStock" placeholder="e.g., 100" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Edit Product Modal -->
+    <div id="editProductModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditProductModal()">&times;</span>
+            <h2>Edit Product</h2>
+            
+            <form id="editProductForm">
+                <input type="hidden" id="editProductId">
+
+                <div class="form-group">
+                    <label for="editProductName">Product Name</label>
+                    <input type="text" id="editProductName" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProductPrice">Price (₹)</label>
+                    <input type="number" id="editProductPrice" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProductDescription">Description</label>
+                    <textarea id="editProductDescription" rows="4"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProductStock">Stock Quantity</label>
+                    <input type="number" id="editProductStock" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Update Product</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Customer Modal -->
+    <div id="addCustomerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeAddCustomerModal()">&times;</span>
+            <h2>Add New Customer</h2>
+            
+            <form id="addCustomerForm">
+                <div class="form-group">
+                    <label for="customerUsername">Username</label>
+                    <input type="text" id="customerUsername" placeholder="e.g., john_doe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPassword">Password</label>
+                    <input type="password" id="customerPassword" placeholder="Set password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerEmail">Email</label>
+                    <input type="email" id="customerEmail" placeholder="customer@example.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerPhone">Phone</label>
+                    <input type="tel" id="customerPhone" placeholder="9876543210" required>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Add Customer</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Order Details Modal -->
+    <div id="orderDetailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderDetailsModal()">&times;</span>
+            <h2>Order Details</h2>
+            
+            <div id="orderDetailsContent">
+                <!-- Order details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Details Modal (for customers) -->
+    <div id="productDetailsModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeProductDetailsModal()">&times;</span>
+            <h2 id="detailsProductName"></h2>
+            
+            <div id="productDetailsContent" class="product-details">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script-mongodb.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+Files to be removed (old conflicting code):
+- app.js
+- google_apps_script.gs
+- index.html
+- models.js
+- mongodb-setup-guide.md
+- README.md
+- script.js
+- seed.js
+- SETUP_GUIDE.md
+- setup-guide.md
+
+These files will be deleted to avoid conflicts.
